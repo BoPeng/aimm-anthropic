@@ -40,6 +40,12 @@ Besides the options of every `[ai.*]` section (`model`, `api_key`, `base_url`, `
 
 aimm sends the listing's photo, shrunk to at most 400 pixels a side to keep its cost low.
 
+## In the configure chat
+
+With [aimm-configure](https://github.com/BoPeng/aimm-configure) installed, the chat's AI can
+call `anthropic.list_models`: the models your key may use, with the `effort` levels each
+takes and whether it takes images. It only reads, and fails if Anthropic refuses the key.
+
 ## Development
 
 ```bash

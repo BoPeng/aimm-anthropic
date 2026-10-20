@@ -5,7 +5,7 @@ The ``anthropic`` package is imported when a section first connects, not when ai
 
 import os
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, ClassVar, Dict, Mapping, Type
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Mapping, Type
 
 from ai_marketplace_monitor.ai import AIBackend, AIConfig, ListingImage
 from ai_marketplace_monitor.utils import hilight
@@ -125,6 +125,20 @@ class AnthropicBackend(AIBackend):
                 "as Claude Haiku 4.5."
             ),
         }
+
+    @classmethod
+    def configure_tools(cls: Type["AnthropicBackend"], provider: str) -> List[Dict[str, Any]]:
+        """The tools of aimm's configure chat: list the models of the key."""
+        from .configure import ai_tools
+
+        return ai_tools()
+
+    @classmethod
+    def playbook(cls: Type["AnthropicBackend"], kind: str) -> str:
+        """How to set up an Anthropic ``[ai.*]`` section, for aimm's configure chat."""
+        from .configure import ai_playbook
+
+        return ai_playbook(cls.default_model) if kind == "ai" else ""
 
     @property
     def base_url(self: "AnthropicBackend") -> str | None:
