@@ -1,6 +1,6 @@
 # aimm-anthropic
 
-Anthropic's Claude for [AI Marketplace Monitor](https://github.com/BoPeng/ai-marketplace-monitor)
+Anthropic's Claude for [AI Marketplace Monitor](https://github.com/BoPeng/aimm-core)
 (aimm).
 
 aimm searches marketplaces for the items you describe and has an AI rate each listing it
@@ -50,7 +50,7 @@ takes and whether it takes images. It only reads, and fails if Anthropic refuses
 
 ```bash
 uv venv .venv
-uv pip install -p .venv/bin/python --no-sources -e ../aimm -e . pytest pytest-asyncio mypy
+uv pip install -p .venv/bin/python --no-sources -e ../aimm-core -e . pytest pytest-asyncio mypy
 .venv/bin/python -m pytest
 ```
 
