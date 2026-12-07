@@ -7,8 +7,8 @@ import os
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Mapping, Type
 
-from ai_marketplace_monitor.ai import AIBackend, AIConfig, ListingImage
-from ai_marketplace_monitor.utils import hilight
+from aimm_core.ai import AIBackend, AIConfig, ListingImage
+from aimm_core.utils import hilight
 
 if TYPE_CHECKING:
     from anthropic import Anthropic

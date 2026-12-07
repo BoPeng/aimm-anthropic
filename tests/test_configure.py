@@ -9,8 +9,8 @@ from typing import Any, ClassVar, Dict, List
 import anthropic
 import httpx2
 import pytest
-from ai_marketplace_monitor.ai import supported_ai_backends
 from aimm_configure import ConfigTools, guide
+from aimm_core.ai import supported_ai_backends
 from anthropic.types import ModelInfo
 
 from aimm_anthropic import AnthropicBackend
