@@ -14,4 +14,4 @@ pip install aimm-anthropic
 
 ## What it provides
 
-- [AI service](ai.md): how to set it up and its options
+- [AI service](ai.md): rate listings with Anthropic's Claude: API key setup, options, and what the configure chat can do for it
