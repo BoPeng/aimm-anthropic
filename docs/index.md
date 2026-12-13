@@ -4,7 +4,7 @@ Anthropic's Claude for [AI Marketplace Monitor](https://github.com/BoPeng/aimm-c
 (aimm).
 
 aimm searches marketplaces for the items you describe and has an AI rate each listing it
-finds. This plugin lets Claude do the rating, through Anthropic's Messages API.
+finds. This plugin lets Claude do the rating, through Anthropic's Messages API. It needs an [Anthropic API key](https://console.anthropic.com), which Anthropic bills by use; to rate with a Claude subscription instead, see [aimm-ai-subscription](https://github.com/BoPeng/aimm-ai-subscription).
 
 ## Install
 
