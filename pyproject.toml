@@ -1,6 +1,6 @@
 [project]
 name = "aimm-anthropic"
-version = "0.1.1"
+version = "0.1.2"
 description = "Anthropic's Claude for AI Marketplace Monitor"
 readme = "README.md"
 authors = [{ name = "Bo Peng", email = "ben.bob@gmail.com" }]

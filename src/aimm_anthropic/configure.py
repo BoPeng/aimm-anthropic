@@ -94,7 +94,7 @@ def list_models(section: Mapping[str, Any], match: str = "") -> Dict[str, Any]:
         "note": (
             "effort lists the levels a model takes: set effort to one of them (low is enough "
             'to rate a listing), or to "" for a model whose effort is []. use_images needs a '
-            "model with images true."
+            "model with images true; a number (use_images = 3) sends up to that many photos."
         ),
     }
 

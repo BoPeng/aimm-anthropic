@@ -189,6 +189,29 @@ def test_a_request_with_the_photo(clients: List[FakeAnthropic]) -> None:
     ]
 
 
+def test_a_request_with_several_photos(clients: List[FakeAnthropic]) -> None:
+    other = ListingImage("image/png", base64.b64encode(b"second").decode())
+    ai = backend(api_key=KEY)
+    ai.connect()
+    ai.complete("system", "prompt", PHOTO, images=[other])
+    content = clients[0].requests[0]["messages"][0]["content"]
+    assert [part["type"] for part in content] == ["image", "image", "text"]
+    assert [part["source"]["data"] for part in content[:2]] == [PHOTO.data, other.data]
+    assert content[1]["source"]["media_type"] == "image/png"
+
+
+def test_use_images_a_number_sends_that_many_photos(
+    clients: List[FakeAnthropic], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(core_ai, "fetch_listing_image", lambda url, max_side: PHOTO)
+    ai = backend(api_key=KEY, use_images=3)
+    listing = demo_listing("1", "Trek", image="https://demo.example/1.jpg")
+    listing.images = [f"https://demo.example/{i}.jpg" for i in (1, 2, 3, 4)]
+    ai.evaluate(listing, ITEM, MARKET)
+    content = clients[0].requests[0]["messages"][0]["content"]
+    assert [part["type"] for part in content] == ["image", "image", "image", "text"]
+
+
 def test_token_usage_is_reported(clients: List[FakeAnthropic]) -> None:
     ai = backend(api_key=KEY)
     ai.connect()
