@@ -5,7 +5,7 @@ The ``anthropic`` package is imported when a section first connects, not when ai
 
 import os
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Mapping, Type
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Mapping, Sequence, Type
 
 from aimm_core.ai import AIBackend, AIConfig, ListingImage
 from aimm_core.utils import hilight
@@ -95,6 +95,7 @@ class AnthropicBackend(AIBackend):
     # Anthropic charges about width x height / 750 tokens for a photo and has no detail
     # option, so a smaller photo keeps it near the cost of OpenAI's low detail
     image_max_side = 400
+    multiple_images = True
     config: AnthropicConfig
     client: "Anthropic | None"
 
@@ -165,19 +166,19 @@ class AnthropicBackend(AIBackend):
         prompt: str,
         image: ListingImage | None = None,
         timeout: float | None = None,
+        images: Sequence[ListingImage] = (),
     ) -> str:
         assert self.client is not None
         content: Any = prompt
         if image is not None:
             content = [
-                {
-                    "type": "image",
-                    "source": {
-                        "type": "base64",
-                        "media_type": image.media_type,
-                        "data": image.data,
-                    },
-                },
+                *(
+                    {
+                        "type": "image",
+                        "source": {"type": "base64", "media_type": x.media_type, "data": x.data},
+                    }
+                    for x in (image, *images)
+                ),
                 {"type": "text", "text": prompt},
             ]
         options: Dict[str, Any] = {}
